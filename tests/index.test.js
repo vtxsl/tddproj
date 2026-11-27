@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sayHello } from '../src';
+import { sayHello } from '../src/index.js';
 import {ERROR_MESSAGES} from '../src/assets/error-msg.js';
 
 describe("tests for sayHello function", () => {
