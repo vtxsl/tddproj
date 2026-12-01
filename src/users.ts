@@ -1,31 +1,26 @@
-export function createUser() {
-  return {
-    id: 1,
-    name: "Alice",
-    email: "alice@example.com",
-    address: {
-      city: "Paris",
-      country: "France"
-    },
-    skills: ["JavaScript", "TypeScript"],
-    avatar: null
-  } as User;
-}
-
-type userRole = "admin" | "user" | "guest";
+import { ERROR_MESSAGES } from "./assets/error-msg.js";
 
 export type User = {
-  id: number;
   name: string;
   email: string;
-  role: userRole;
-  address: {
-    city: string | null;
-    country: string | null;
+  avatar: string;
+};
+
+type CreateUserInput = Omit<User, "email"> & {
+  email?: string;
+};
+
+const checkEmail = (inputEmail: unknown): inputEmail is string =>
+  typeof inputEmail === "string";
+
+export function createUser(input: CreateUserInput): User {
+  if (!checkEmail(input.email)) {
+    throw new Error(ERROR_MESSAGES.emailError);
+  }
+
+  return {
+    avatar: input.avatar,
+    email: input.email,
+    name: input.name
   };
-  skills: string[];
-  avatar: string | null;
 }
-
-
-implement toequal and tomatchobject
