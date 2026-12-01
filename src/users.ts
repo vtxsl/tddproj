@@ -7,7 +7,7 @@ export type User = {
 };
 
 type CreateUserInput = Omit<User, "email"> & {
-  email?: string;
+  email?: string | null;
 };
 
 const checkEmail = (inputEmail: unknown): inputEmail is string =>

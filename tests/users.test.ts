@@ -15,6 +15,8 @@ describe("users function", () => {
       email: "email@example.com",
       name: "userOne",
     });
+    expect(newUser.email).toBeDefined();
+    expect(newUser.email).toEqual("email@example.com");
   });
 
   it("should throw an error when email is undefined", () => {
@@ -24,6 +26,17 @@ describe("users function", () => {
       name: "userOne",
     };
 
+    expect(() => createUser(newUser)).toThrow(ERROR_MESSAGES.emailError);
+  });
+
+  it("should throw an error when email is null", () => {
+    const newUser = {
+      avatar: "somePic.jpeg",
+      email: null,
+      name: "userOne",
+    };
+
+    expect(newUser.email).toBeNull();
     expect(() => createUser(newUser)).toThrow(ERROR_MESSAGES.emailError);
   });
 });
