@@ -24,3 +24,14 @@ export function createUser(input: CreateUserInput): User {
     name: input.name
   };
 }
+
+
+const user1 = createUser({
+  avatar: "somePic.jpeg",
+  email: "user1@example.com",
+  name: "User 1"
+});
+
+const user2 = { ...user1 };
+
+console.log (user1 === user2); 
